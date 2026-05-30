@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerAlly - Enterprise Wellness Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --baby-pink: #f8a5c2;
+            --soft-pink: #ff99cc;
+            --lavender: #a29bfe;
+            --soft-purple: #6c5ce7;
+            --teal-accent: #81ecec;
+            --bg-canvas: #fff7fb;
+            --text-main: #2d3436;
+            --text-sub: #636e72;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-card: rgba(255, 255, 255, 0.6);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(at 0% 0%, var(--baby-pink) 0px, transparent 40%),
+                radial-gradient(at 100% 100%, var(--lavender) 0px, transparent 40%);
+        }
+
+        /* --- NAVIGATION (UNTOUCHED) --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 26px;
+            color: var(--soft-purple);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .partner-tag {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 6px 14px;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 50px;
+            background: #fff;
+        }
+
+        nav { display: flex; align-items: center; }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .btn-nav-quiz {
+            background: linear-gradient(135deg, var(--baby-pink), var(--lavender), var(--soft-purple));
+            background-size: 200% auto;
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.2);
+            transition: all 0.4s ease;
+            animation: pulse-glow 3s infinite ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 4px 12px rgba(108, 92, 231, 0.2); }
+            50% { box-shadow: 0 4px 20px rgba(248, 165, 194, 0.4); }
+        }
+
+        .btn-nav-login {
+            background: #fff;
+            color: var(--soft-purple) !important;
+            border: 1.5px solid var(--soft-purple);
+            padding: 9px 22px;
+            border-radius: 12px;
+            margin-left: 20px;
+        }
+
+        /* --- HERO --- */
+        .hero {
+            padding: 120px 20px 100px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 100px; /* Slightly increased size */
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-tagline {
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-sub);
+            opacity: 0.7;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .hero p {
+            font-size: 16px;
+            color: var(--text-sub);
+            line-height: 1.6;
+            max-width: 550px;
+            margin: 0 auto 35px;
+        }
+
+        /* --- ANIMATED CTA BUTTON --- */
+        @keyframes soft-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .cta-primary {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 48px;
+            background: linear-gradient(135deg, var(--baby-pink) 0%, var(--lavender) 50%, var(--soft-purple) 100%);
+            background-size: 200% auto;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 25px -5px rgba(108, 92, 231, 0.3);
+            animation: soft-float 4s infinite ease-in-out;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-4px) scale(1.02);
+            background-position: right center;
+            box-shadow: 0 15px 30px rgba(108, 92, 231, 0.4), 0 0 15px rgba(248, 165, 194, 0.4);
+            animation-play-state: paused;
+        }
+
+        /* --- FEATURES --- */
+        @keyframes fade-in-up {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .features { 
+            padding: 120px 80px; 
+            background: white; 
+            position: relative;
+            border-top: 1px solid rgba(162, 155, 254, 0.1);
+            background-image: radial-gradient(at 50% 0%, var(--bg-canvas) 0px, transparent 50%);
+        }
+
+        .feature-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 40px; 
+            max-width: 1100px;
+            margin: 0 auto;
+            /* Scroll animation trigger class */
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .feature-grid.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-card {
+            padding: 50px 40px;
+            border-radius: 32px;
+            background: linear-gradient(145deg, #ffffff, var(--bg-canvas));
+            transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+            border: 1px solid rgba(248, 165, 194, 0.1);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+            text-align: center;
+        }
+
+        .icon-box {
+            width: 70px;
+            height: 70px;
+            background: #fff;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card i { font-size: 28px; color: var(--soft-purple); }
+
+        .feature-card:hover { 
+            transform: translateY(-12px); 
+            background: white; 
+            box-shadow: 0 25px 50px rgba(108, 92, 231, 0.1);
+            border-color: var(--baby-pink);
+        }
+
+        .feature-card:hover .icon-box {
+            background: var(--soft-purple);
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .feature-card:hover i { color: white; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #fff;
+            padding: 100px 80px 40px;
+            border-top: 1px solid #f1f1f1;
+        }
+
+        .footer-top {
+            display: grid; 
+            grid-template-columns: 2fr 1.5fr 1fr; 
+            gap: 60px;
+            margin-bottom: 80px;
+        }
+
+        .footer-brand p { font-size: 15px; color: var(--text-sub); margin-top: 20px; line-height: 1.7; }
+
+        .contact-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: var(--text-sub);
+            font-size: 14px;
+        }
+
+        .contact-list i {
+            color: var(--soft-purple);
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-list a {
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s;
+        }
+
+        .contact-list a:hover {
+            color: var(--soft-purple);
+        }
+
+        .footer-bottom {
+            padding-top: 40px; 
+            border-top: 1px solid #f1f1f1;
+            display: flex; 
+            justify-content: space-between; 
+            font-size: 13px; 
+            color: var(--text-sub);
+        }
+
+        @media (max-width: 900px) {
+            header { padding: 20px; flex-direction: column; gap: 15px; }
+            .feature-grid { grid-template-columns: 1fr; }
+            .footer-top { grid-template-columns: 1fr; gap: 40px; }
+            .hero-title { font-size: 70px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="#" class="brand-logo"><i class="fas fa-spa"></i> HerAlly</a>
+    <div class="partner-tag">
+        <i class="fas fa-check-circle" style="color: var(--teal-accent); margin-right: 5px;"></i>
+        Powered for ITS Engineering College
+    </div>
+    <nav>
+        <a href="#features">Features</a>
+        <a href="awareness.html" class="btn-nav-quiz"><i class="fas fa-lightbulb"></i> Quiz</a>
+        <a href="login.html" class="btn-nav-login">Sign In</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1 class="hero-title">HerAlly <i class="fas fa-spa" style="font-size: 40px; vertical-align: middle; color: var(--soft-pink);"></i></h1>
+    <p class="hero-tagline">Her Workplace Wellness Companion</p>
+    <p>Empowering the modern workspace through private health intelligence, seamless leave integration, and dedicated clinical support.</p>
+    <div class="hero-btns">
+        <button class="cta-primary" onclick="location.href='login.html'">
+            <span>Get Started Today</span>
+            <i class="fas fa-sparkles"></i>
+        </button>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div style="text-align: center; margin-bottom: 80px;">
+        <h2 style="font-size: 38px; letter-spacing: -1.5px; font-weight: 800;">Built for Professional Wellness</h2>
+        <p style="color: var(--text-sub); margin-top: 10px; font-size: 18px;">Seamlessly integrating into your enterprise workflow.</p>
+    </div>
+    
+    <div class="feature-grid" id="featureGrid">
+        <div class="feature-card">
+            <div class="icon-box"><i class="fas fa-calendar-alt"></i></div>
+            <h3>Cycle Intel</h3>
+            <p>Smart predictive tracking designed to help you align your professional schedule with your wellness.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box"><i class="fas fa-user-md"></i></div>
+            <h3>Direct Support</h3>
+            <p>Confidential access to healthcare professionals and mental health specialists within your network.</p>
+        </div>
+        <div class="feature-card">
+            <div class="icon-box"><i class="fas fa-shield-alt"></i></div>
+            <h3>Privacy First</h3>
+            <p>Your health data remains strictly private. We use enterprise-grade encryption for all records.</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="footer-top">
+        <div class="footer-brand">
+            <a href="#" class="brand-logo" style="font-size: 22px;">HerAlly</a>
+            <p>The enterprise-ready wellness platform designed to foster inclusive and health-aware work cultures.</p>
+        </div>
+
+        <div class="footer-links">
+            <h4 style="font-weight: 700; margin-bottom: 20px;">Contact Us</h4>
+            <ul class="contact-list">
+                <li><i class="fab fa-instagram"></i> <a href="https://www.instagram.com/herally984" target="_blank">@herally984</a></li>
+                <li><i class="fas fa-envelope"></i> <a href="mailto:herally984@gmail.com">herally984@gmail.com</a></li>
+                <li><i class="fas fa-phone-alt"></i> <a href="tel:8051417898">8051417898</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-links">
+            <h4 style="font-weight: 700; margin-bottom: 20px;">Platform</h4>
+            <a href="#features" style="display: block; text-decoration: none; color: var(--text-sub); font-size: 14px; margin-bottom: 8px;">Features</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 HerAlly Technologies Inc.</p>
+        <p>Made with <i class="fas fa-heart" style="color: var(--baby-pink);"></i> for Workplace Wellness</p>
+    </div>
+</footer>
+
+<script>
+    // Simple intersection observer for the fade-in animation
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    observer.observe(document.getElementById('featureGrid'));
+</script>
+
+</body>
+</html>

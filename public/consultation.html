@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consultation | HerAlly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-soft: rgba(108, 92, 231, 0.08);
+            --secondary: #ff4d88;
+            --baby-pink: #fce4ec;
+            --text-main: #1a1a2e;
+            --text-sub: #636e72;
+            --border: rgba(0, 0, 0, 0.05);
+            --sidebar-w: 240px;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+            /* Aesthetic Mesh Background */
+            background-color: #f8f9fc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(252, 228, 236, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(243, 240, 255, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(252, 228, 236, 0.3) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(243, 240, 255, 0.3) 0px, transparent 50%);
+        }
+
+        /* --- Sidebar --- */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 40px;
+            display: flex; align-items: center; gap: 12px;
+            padding-left: 10px;
+        }
+
+        .nav-group { flex-grow: 1; }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: 0.2s ease;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        /* --- Main Content --- */
+        .main-view {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .consult-view {
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header { margin-bottom: 40px; text-align: left; }
+        .header h1 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -1px; color: var(--text-main); }
+        .header p { margin: 10px 0 0; color: var(--text-sub); font-size: 15px; font-weight: 500; }
+
+        /* --- Cards --- */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 40px 30px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .option-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.08);
+            border-color: var(--primary-soft);
+        }
+
+        .icon-box {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: var(--primary-soft);
+            color: var(--primary);
+            display: flex;
+            align-items: center; justify-content: center;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .option-card:hover .icon-box {
+            background: var(--primary);
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .option-card h3 { font-size: 20px; font-weight: 700; margin: 0 0 10px 0; color: var(--text-main); }
+        .option-card p { font-size: 14px; color: var(--text-sub); line-height: 1.6; margin: 0; }
+
+        /* --- Back Link --- */
+        .footer-nav { margin-top: 50px; padding-top: 30px; border-top: 1px solid var(--border); }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            color: var(--text-sub); text-decoration: none;
+            font-weight: 700; font-size: 14px; padding: 10px 18px;
+            border-radius: 12px; transition: 0.2s ease; cursor: pointer;
+        }
+        .back-btn:hover { color: var(--primary); background: var(--primary-soft); transform: translateX(-5px); }
+
+        @media (max-width: 800px) { .options-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo"><i data-lucide="flower"></i> HerAlly</div>
+        <div class="nav-group">
+            <a href="index.html" class="nav-item"><i data-lucide="layout-grid"></i> Dashboard</a>
+            <a href="cycle.html" class="nav-item"><i data-lucide="calendar"></i> Cycle Tracker</a>
+            <a href="support.html" class="nav-item"><i data-lucide="heart-pulse"></i> Support Center</a>
+            <a href="consultation.html" class="nav-item active"><i data-lucide="stethoscope"></i> Consultation</a>
+        </div>
+        <a href="#" onclick="logout()" class="nav-item" style="color:#ff4757; margin-top:auto"><i data-lucide="log-out"></i> Logout</a>
+    </nav>
+
+    <main class="main-view">
+        <div class="consult-view">
+            <header class="header">
+                <h1>Consultation</h1>
+                <p>Choose the support path that best fits your current needs.</p>
+            </header>
+
+            <div class="options-grid">
+                <div class="option-card" onclick="location.href='self-consult.html'">
+                    <div class="icon-box">
+                        <i data-lucide="user-check"></i>
+                    </div>
+                    <h3>Self Consultation</h3>
+                    <p>Assess your symptoms and receive personalized health recommendations instantly.</p>
+                </div>
+
+                <div class="option-card" onclick="location.href='request-hr.html'">
+                    <div class="icon-box" style="background: var(--baby-pink); color: var(--secondary);">
+                        <i data-lucide="briefcase"></i>
+                    </div>
+                    <h3>HR Consultation</h3>
+                    <p>Connect with HR to facilitate and schedule your professional consultation.</p>
+                </div>
+            </div>
+
+            <div class="footer-nav">
+                <div class="back-btn" onclick="location.href='index.html'">
+                    <i data-lucide="chevron-left"></i>
+                    Return to Dashboard
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        async function logout() {
+            try { await fetch("/herally/logout", { method: "POST" }); } catch (error) {}
+            localStorage.clear();
+            location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

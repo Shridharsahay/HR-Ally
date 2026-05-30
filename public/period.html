@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Period Support | HerAlly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --primary-soft: rgba(108, 92, 231, 0.08);
+            --secondary: #ff4d88;
+            --baby-pink: #fce4ec;
+            --bg-canvas: #f8f9fc;
+            --sidebar-w: 240px;
+            --card-white: #ffffff;
+            --border: rgba(0, 0, 0, 0.05);
+            --text-main: #1a1a2e;
+            --text-sub: #636e72;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- Sidebar (Synced with Dashboard) --- */
+        .sidebar {
+            width: var(--sidebar-w);
+            background: #fff;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 30px 20px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 40px;
+            display: flex; align-items: center; gap: 12px;
+            padding-left: 10px;
+        }
+
+        .nav-group { flex-grow: 1; }
+
+        .nav-item {
+            padding: 12px 16px;
+            border-radius: 12px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex; align-items: center; gap: 12px;
+            margin-bottom: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: var(--primary-soft);
+            color: var(--primary);
+            transform: translateX(5px);
+        }
+
+        /* --- Main Content Area --- */
+        .main-view {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            position: relative;
+        }
+
+        .form-card {
+            background: var(--card-white);
+            width: 100%;
+            max-width: 460px;
+            padding: 40px;
+            border-radius: 32px;
+            border: 1px solid var(--border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            text-align: center;
+        }
+
+        .header { margin-bottom: 30px; }
+        .header h1 { margin: 0; font-size: 26px; font-weight: 800; letter-spacing: -1px; }
+        .header p { margin: 8px 0 0; color: var(--text-sub); font-size: 14px; font-weight: 500; }
+
+        /* --- Custom Form Elements --- */
+        .field-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .field-group label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+            margin-left: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 16px;
+            color: var(--primary);
+            width: 18px;
+            pointer-events: none;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border-radius: 16px;
+            border: 1.5px solid var(--border);
+            background: #fafbfc;
+            font-size: 15px;
+            font-weight: 600;
+            outline: none;
+            transition: all 0.3s ease;
+            appearance: none;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px var(--primary-soft);
+        }
+        input.error, select.error {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(255, 77, 136, 0.08);
+        }
+
+        /* --- Submit Button --- */
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary) 0%, #8e7dff 100%);
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(108, 92, 231, 0.2);
+            transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(108, 92, 231, 0.3);
+        }
+        .btn-submit:disabled { opacity: 0.8; cursor: not-allowed; transform: none; }
+
+        .form-message {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+        }
+        .form-message.show { display: block; }
+        .form-message.error { background: #fff1f5; color: #c73b72; }
+        .form-message.success { background: #eefcf4; color: #2a8b57; }
+
+        /* --- Secondary Back Link --- */
+        .back-link {
+            margin-top: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            padding: 8px 16px;
+            border-radius: 12px;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+            background: var(--baby-pink);
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo"><i data-lucide="flower"></i> HerAlly</div>
+        <div class="nav-group">
+            <a href="index.html" class="nav-item"><i data-lucide="layout-grid"></i> Dashboard</a>
+            <a href="cycle.html" class="nav-item"><i data-lucide="calendar"></i> Cycle Tracker</a>
+            <a href="support.html" class="nav-item active"><i data-lucide="heart-pulse"></i> Support Center</a>
+            <a href="consultation.html" class="nav-item"><i data-lucide="stethoscope"></i> Consultation</a>
+        </div>
+        <a href="#" onclick="logout()" class="nav-item" style="color:#ff4757; margin-top:auto"><i data-lucide="log-out"></i> Logout</a>
+    </nav>
+
+    <main class="main-view">
+        <div class="form-card">
+            <header class="header">
+                <div style="background: var(--baby-pink); width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; margin: 0 auto 15px; color: var(--secondary);">
+                    <i data-lucide="sparkles"></i>
+                </div>
+                <h1>Period Support</h1>
+                <p>Personalized work adjustments for your comfort.</p>
+            </header>
+
+            <div class="field-group">
+                <label>Current Symptom</label>
+                <div class="input-wrapper">
+                    <i data-lucide="activity"></i>
+                    <select id="type">
+                        <option>High Cramps</option>
+                        <option>Heavy Flow</option>
+                        <option>Fatigue</option>
+                        <option>Mood Discomfort</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Preferred Support</label>
+                <div class="input-wrapper">
+                    <i data-lucide="armchair"></i>
+                    <select id="support">
+                        <option>Short Break</option>
+                        <option>Light Work</option>
+                        <option>Work From Home</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label>Additional Notes</label>
+                <div class="input-wrapper">
+                    <i data-lucide="file-text"></i>
+                    <input type="text" id="notes" placeholder="e.g. Seeking iron-rich snack advice">
+                </div>
+            </div>
+
+            <button class="btn-submit" onclick="submitPeriod()">
+                <span>Apply Support</span>
+                <i data-lucide="check-circle" style="width: 18px;"></i>
+            </button>
+            <div id="periodMessage" class="form-message"></div>
+
+            <a class="back-link" onclick="location.href='quick-support.html'">
+                <i data-lucide="chevron-left" style="width: 16px;"></i>
+                Back to Quick Support
+            </a>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        let isSubmitting = false;
+
+        function setMessage(type, text) {
+            const box = document.getElementById("periodMessage");
+            box.className = "form-message show " + type;
+            box.innerText = text;
+        }
+
+        function clearMessage() {
+            const box = document.getElementById("periodMessage");
+            box.className = "form-message";
+            box.innerText = "";
+        }
+
+        function setLoading(loading) {
+            const button = document.querySelector(".btn-submit");
+            button.disabled = loading;
+            button.innerHTML = loading ? "<span>Submitting...</span>" : "<span>Apply Support</span><i data-lucide='check-circle' style='width: 18px;'></i>";
+            lucide.createIcons();
+            isSubmitting = loading;
+        }
+
+        // MAINTAINED FUNCTIONALITY
+        function submitPeriod(){
+            if(isSubmitting) return;
+            let user = localStorage.getItem("user") || "Anonymous";
+            let typeVal = document.getElementById("type").value;
+            let supportVal = document.getElementById("support").value;
+            let notesVal = document.getElementById("notes").value;
+            clearMessage();
+            setLoading(true);
+
+            fetch("/herally/period",{
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({
+                    name:user,
+                    reason:"Period Support - " + typeVal + " (" + supportVal + " - " + notesVal + ")"
+                })
+            })
+            .then(res=>res.text())
+            .then(data=>setMessage("success", data))
+            .catch(err => setMessage("error", "Unable to submit support right now."))
+            .finally(() => setLoading(false));
+        }
+
+        document.getElementById("notes").addEventListener("input", clearMessage);
+
+        async function logout() {
+            try { await fetch("/herally/logout", { method: "POST" }); } catch (error) {}
+            localStorage.clear();
+            location.href = "login.html";
+        }
+    </script>
+</body>
+</html>

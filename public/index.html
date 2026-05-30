@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerAlly | Premium Wellness Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #7d6df0; 
+            --primary-soft: rgba(125, 109, 240, 0.08);
+            --secondary: #ff5e99;
+            --secondary-soft: rgba(255, 94, 153, 0.1);
+            --bg: #f8fafc; 
+            --sidebar-w: 280px; 
+            --card: #ffffff;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --border: rgba(15, 23, 42, 0.05);
+            --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            --p-period: #ff8a89; --p-follicular: #a3f2de; --p-ovulation: #ffdac2; --p-luteal: #c5c0ff;
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; margin: 0; padding: 0; }
+        
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- SIDEBAR --- */
+        .sidebar { width: var(--sidebar-w); background: #fff; border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 32px 16px; z-index: 100; transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .logo { font-size: 22px; font-weight: 800; color: var(--primary); margin-bottom: 48px; display: flex; align-items: center; gap: 12px; padding-left: 12px; letter-spacing: -0.5px; }
+        .nav-group { flex-grow: 1; }
+        .nav-item { position: relative; padding: 12px 16px; border-radius: 12px; color: var(--text-sub); text-decoration: none; font-weight: 500; font-size: 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 4px; cursor: pointer; transition: all 0.25s ease; }
+        .nav-item:hover { background: var(--primary-soft); color: var(--primary); }
+        .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+        .logout-item { color: #ff4757 !important; margin-top: auto; }
+        .logout-item:hover { background: #fff1f2 !important; }
+
+        /* --- MAIN VIEW --- */
+        .main-view { flex-grow: 1; padding: 32px 48px; overflow-y: auto; scroll-behavior: smooth; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; animation: fadeInDown 0.6s ease; }
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        .greet h1 { font-size: 28px; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 4px; }
+        .greet p { color: var(--text-sub); font-size: 14px; }
+
+        /* --- HEADER ACTIONS & DROPDOWNS --- */
+        .header-actions { display: flex; align-items: center; gap: 16px; position: relative; }
+        .profile-trigger { display: flex; align-items: center; gap: 10px; background: white; padding: 6px 14px 6px 6px; border-radius: 40px; border: 1px solid var(--border); cursor: pointer; transition: 0.3s; }
+        .profile-trigger:hover { box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+
+        .dropdown-menu { position: absolute; top: 60px; right: 0; width: 240px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1); border: 1px solid var(--border); display: none; flex-direction: column; padding: 8px; z-index: 1000; animation: slideIn 0.2s ease; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- CARDS --- */
+        .dashboard-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px; }
+        .card { background: var(--card); border: 1px solid var(--border); border-radius: 28px; padding: 28px; box-shadow: var(--shadow-sm); transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+        .card h3 { font-size: 11px; font-weight: 700; color: var(--text-sub); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 20px; display: flex; align-items: center; gap: 8px; }
+
+        /* FOCUS CARD */
+        .card-hero { background: linear-gradient(135deg, #7d6df0 0%, #6366f1 100%); color: white; border: none; }
+        .card-hero h3 { color: rgba(255,255,255,0.7); }
+        #focus-textarea { width: 100%; background: transparent; border: none; color: white; font-family: 'Inter'; font-size: 16px; font-style: italic; resize: none; outline: none; height: 100px; margin-top: 10px; line-height: 1.5; }
+        #focus-textarea::placeholder { color: rgba(255,255,255,0.5); }
+
+        /* APPLE-STYLE CALENDAR */
+        .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 20px; }
+        .day { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; border-radius: 50%; background: #f8fafc; color: var(--text-main); transition: 0.25s; cursor: pointer; position: relative; border: 2px solid transparent; }
+        .day:hover { transform: scale(1.1); background: white; box-shadow: 0 8px 15px rgba(0,0,0,0.05); border-color: var(--primary-soft); z-index: 2; }
+        .day.has-note::after { content: ''; position: absolute; bottom: 6px; width: 4px; height: 4px; background: var(--secondary); border-radius: 50%; }
+        
+        .status-p { background: var(--p-period) !important; color: #fff; }
+        .status-o { background: var(--p-ovulation) !important; color: #000; }
+
+        /* --- MODAL --- */
+        .modal-overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.2); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 5000; }
+        .modal { background: white; width: 400px; padding: 32px; border-radius: 32px; box-shadow: 0 40px 60px rgba(0,0,0,0.1); transform: scale(0.9); transition: 0.3s; }
+        .modal.open { transform: scale(1); }
+
+        /* --- CHAT BOT --- */
+        .chat-pill { position: fixed; bottom: 32px; right: 32px; width: 60px; height: 60px; background: var(--secondary); border-radius: 22px; color: white; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 15px 35px rgba(255, 94, 153, 0.35); z-index: 3000; transition: 0.3s; }
+        .chat-container { position: fixed; bottom: 104px; right: 32px; width: 380px; height: 560px; background: white; border-radius: 28px; display: none; flex-direction: column; box-shadow: 0 30px 60px rgba(0,0,0,0.1); overflow: hidden; z-index: 3000; border: 1px solid var(--border); }
+        .msg-user { background: var(--secondary); color: white; align-self: flex-end; border-radius: 16px 16px 4px 16px; padding: 10px 14px; margin-bottom: 8px; max-width: 80%; font-size: 14px; }
+        .msg-bot { background: #f1f5f9; align-self: flex-start; border-radius: 16px 16px 16px 4px; padding: 10px 14px; margin-bottom: 8px; max-width: 80%; font-size: 14px; }
+
+        @media (max-width: 900px) { .sidebar { position: fixed; transform: translateX(-100%); } .sidebar.open { transform: translateX(0); } .dashboard-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo"><i data-lucide="flower-2"></i> HerAlly</div>
+        <div class="nav-group">
+            <a href="#" class="nav-item active"><i data-lucide="layout-grid"></i> Dashboard</a>
+            <a href="cycle.html" class="nav-item"><i data-lucide="calendar"></i> Cycle Tracker</a>
+            <a href="support.html" class="nav-item"><i data-lucide="heart"></i> Support Center</a>
+            <a href="consultation.html" class="nav-item"><i data-lucide="user-plus"></i> Consultation</a>
+            <a href="my-leaves.html" class="nav-item"><i data-lucide="clock"></i> My Leaves</a>
+            <a href="#" onclick="logout()" class="nav-item logout-item"><i data-lucide="log-out"></i> Logout</a>
+        </div>
+    </nav>
+
+    <main class="main-view">
+        <header class="header">
+            <div class="greet">
+                <h1 id="greet-h">Hello!</h1>
+                <p>Your wellness journey, simplified.</p>
+            </div>
+            
+            <div class="header-actions">
+                <button onclick="toggleNotif()" style="background:white; border:1px solid var(--border); padding:10px; border-radius:12px; cursor:pointer">
+                    <i data-lucide="bell" style="width:20px; color:var(--text-sub)"></i>
+                </button>
+
+                <div class="profile-container">
+                    <div class="profile-trigger" onclick="toggleProfileMenu()">
+                        <img id="nav-avatar" src="https://via.placeholder.com/40" style="width:32px; height:32px; border-radius:50%">
+                        <span id="display-name" style="font-size:14px; font-weight:600">User</span>
+                        <i data-lucide="chevron-down" style="width:14px; color:var(--text-sub)"></i>
+                    </div>
+                    
+                    <div class="dropdown-menu" id="profile-menu">
+                        <div style="padding: 12px; border-bottom: 1px solid var(--border); margin-bottom: 8px;">
+                            <div style="font-size: 14px; font-weight: 700;" id="drop-name">User</div>
+                            <div style="font-size: 11px; color: var(--text-sub);" id="drop-email">user@herally.com</div>
+                        </div>
+                        <a href="profile.html" class="nav-item" style="font-size:13px; margin:0"><i data-lucide="user"></i> My Profile</a>
+                        <a href="settings.html" class="nav-item" style="font-size:13px; margin:0"><i data-lucide="settings"></i> Settings</a>
+                        <hr style="border:0; border-top:1px solid var(--border); margin:6px 0">
+                        <a href="#" onclick="logout()" class="nav-item" style="font-size:13px; margin:0; color:#ff4757"><i data-lucide="log-out"></i> Logout</a>
+                    </div>
+                </div>
+
+                <div class="dropdown-menu" id="notif-panel" style="width:300px; padding:20px;">
+                    <h4 style="margin-bottom:12px; font-size:15px">Notifications</h4>
+                    <div id="notif-list" style="font-size:13px; color:var(--text-sub)">Syncing...</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="card card-hero">
+                <div style="display:flex; justify-content:space-between; align-items:center">
+                    <h3><i data-lucide="edit-3" style="width:14px"></i> Daily Focus</h3>
+                    <button onclick="saveDailyNote()" style="background:rgba(255,255,255,0.2); border:none; color:white; padding:4px 10px; border-radius:8px; font-size:10px; font-weight:700; cursor:pointer">SAVE</button>
+                </div>
+                <textarea id="focus-textarea" placeholder="What is your focus today?"></textarea>
+            </div>
+
+            <div class="card">
+                <h3><i data-lucide="sparkles" style="width:14px"></i> Insights</h3>
+                <div id="suggestions-container"></div>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center">
+                    <h3>Monthly Map</h3>
+                    <div style="display:flex; gap:8px">
+                        <span style="width:8px; height:8px; border-radius:50%; background:var(--p-period)"></span>
+                        <span style="width:8px; height:8px; border-radius:50%; background:var(--p-ovulation)"></span>
+                    </div>
+                </div>
+                <div class="cal-grid" id="dashboard-cal"></div>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="cal-modal">
+        <div class="modal">
+            <h2 id="modal-date-title" style="font-weight:800; margin-bottom:10px">Date</h2>
+            <textarea id="modal-note" class="modal-input" style="width:100%; height:120px; border:1px solid var(--border); border-radius:16px; padding:16px; outline:none; font-family:inherit; resize:none; background:#f8fafc" placeholder="How are you feeling? Any symptoms?"></textarea>
+            <button onclick="saveCalendarData()" style="width:100%; background:var(--primary); color:white; border:none; padding:14px; border-radius:14px; font-weight:700; margin-top:10px; cursor:pointer">Save Log</button>
+            <button onclick="closeModal()" style="width:100%; background:none; border:none; margin-top:10px; color:var(--text-sub); cursor:pointer">Cancel</button>
+        </div>
+    </div>
+
+    <div class="chat-pill" onclick="toggleChat()"><i data-lucide="message-circle"></i></div>
+    <div class="chat-container" id="chat-win">
+        <div style="padding:20px; border-bottom:1px solid var(--border); font-weight:800; display:flex; justify-content:space-between; align-items:center">
+            <span>HerAlly AI</span>
+            <button onclick="toggleChat()" style="background:none; border:none; cursor:pointer; color:var(--text-sub)"><i data-lucide="x" style="width:18px"></i></button>
+        </div>
+        <div id="chat-messages" style="flex:1; padding:20px; overflow-y:auto; display:flex; flex-direction:column"></div>
+        <div id="bot-typing" style="padding:0 20px 10px; font-size:11px; color:var(--text-sub); display:none">AI is typing...</div>
+        <div style="padding:15px; border-top:1px solid var(--border); display:flex; gap:10px">
+            <input type="text" id="chat-input" style="flex:1; border:1px solid var(--border); padding:12px; border-radius:14px; outline:none" placeholder="Ask about diet or stress...">
+            <button onclick="handleSend()" style="background:var(--secondary); color:white; border:none; width:44px; height:44px; border-radius:12px; cursor:pointer; display:flex; align-items:center; justify-content:center"><i data-lucide="send" style="width:18px"></i></button>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+        const user = localStorage.getItem("user");
+        const role = localStorage.getItem("role");
+        let activeModalDate = "";
+
+        if(!user || role !== "employee") window.location.href = "login.html";
+
+        async function init() {
+            const hr = new Date().getHours();
+            document.getElementById("greet-h").innerText = (hr < 12 ? "Good Morning" : hr < 17 ? "Good Afternoon" : "Good Evening") + `, ${user}!`;
+            
+            loadDailyFocus();
+            await syncDashboardData();
+            initCycleUI();
+            loadSuggestions();
+            addMsg("Hi! I'm your HerAlly AI. How are you feeling today?", "bot");
+            loadSupportNotifications();
+        }
+        window.onload = init;
+
+        /* PROFILE DROPDOWN LOGIC */
+        function toggleProfileMenu() {
+            const menu = document.getElementById("profile-menu");
+            const isVisible = menu.style.display === "flex";
+            closeAllMenus();
+            if (!isVisible) menu.style.display = "flex";
+        }
+
+        function toggleNotif() {
+            const p = document.getElementById("notif-panel");
+            const isVisible = p.style.display === "flex";
+            closeAllMenus();
+            if (!isVisible) p.style.display = "flex";
+        }
+
+        function closeAllMenus() {
+            document.getElementById("profile-menu").style.display = "none";
+            document.getElementById("notif-panel").style.display = "none";
+        }
+
+        window.addEventListener('click', function(e) {
+            if (!e.target.closest('.profile-container') && !e.target.closest('.header-actions')) {
+                closeAllMenus();
+            }
+        });
+
+        /* CHATBOT LOGIC */
+        function toggleChat() { 
+            const win = document.getElementById("chat-win"); 
+            win.style.display = win.style.display === "flex" ? "none" : "flex"; 
+        }
+
+        function handleSend() {
+            const inp = document.getElementById("chat-input");
+            const text = inp.value.trim();
+            if(!text) return;
+            
+            addMsg(text, "user");
+            inp.value = "";
+            
+            document.getElementById("bot-typing").style.display = "block";
+            setTimeout(() => {
+                document.getElementById("bot-typing").style.display = "none";
+                addMsg(getBotReply(text.toLowerCase()), "bot");
+            }, 800);
+        }
+
+        function getBotReply(q) {
+            if (q.includes("diet")) return "Focus on magnesium-rich foods like dark chocolate or spinach today.";
+            if (q.includes("stress")) return "Try a 4-7-8 breathing exercise to calm your nervous system.";
+            if (q.includes("period") || q.includes("cramp")) return "Ginger tea and light stretching often help with cycle discomfort.";
+            return "I'm here to support your wellness! Ask me about self-care tips or health insights.";
+        }
+
+        function addMsg(text, type) {
+            const box = document.getElementById("chat-messages");
+            const d = document.createElement("div");
+            d.className = type === "bot" ? "msg-bot" : "msg-user";
+            d.innerText = text;
+            box.appendChild(d);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        /* CALENDAR & FOCUS LOGIC */
+        function initCycleUI() {
+            const cal = document.getElementById("dashboard-cal");
+            const start = localStorage.getItem("cycleStart") || new Date().toISOString().split('T')[0];
+            cal.innerHTML = "";
+            const startDate = new Date(start);
+            for (let i = 0; i < 28; i++) {
+                const date = new Date(startDate);
+                date.setDate(startDate.getDate() + i);
+                const dateStr = date.toISOString().split('T')[0];
+                const day = document.createElement("div");
+                day.className = "day";
+                day.innerText = date.getDate();
+                day.onclick = () => openDay(dateStr);
+                
+                const diff = i % 28;
+                if (diff <= 4) day.classList.add("status-p");
+                else if (diff >= 13 && diff <= 15) day.classList.add("status-o");
+                if (localStorage.getItem(`note-${dateStr}`)) day.classList.add("has-note");
+                cal.appendChild(day);
+            }
+        }
+
+        function openDay(dateStr) {
+            activeModalDate = dateStr;
+            document.getElementById("modal-date-title").innerText = new Date(dateStr).toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+            const savedData = JSON.parse(localStorage.getItem(`note-${dateStr}`) || "{}");
+            document.getElementById("modal-note").value = savedData.note || "";
+            document.getElementById("cal-modal").style.display = "flex";
+            setTimeout(() => document.getElementById("cal-modal").querySelector('.modal').classList.add('open'), 10);
+        }
+
+        function closeModal() {
+            document.getElementById("cal-modal").querySelector('.modal').classList.remove('open');
+            setTimeout(() => document.getElementById("cal-modal").style.display = "none", 300);
+        }
+
+        function saveCalendarData() {
+            const data = { note: document.getElementById("modal-note").value };
+            localStorage.setItem(`note-${activeModalDate}`, JSON.stringify(data));
+            initCycleUI();
+            closeModal();
+        }
+
+        function loadDailyFocus() {
+            document.getElementById("focus-textarea").value = localStorage.getItem("dailyNote") || "";
+        }
+
+        function saveDailyNote() {
+            localStorage.setItem("dailyNote", document.getElementById("focus-textarea").value);
+            const button = event?.target;
+            if (button) {
+                const original = button.textContent;
+                button.textContent = "SAVED";
+                setTimeout(() => { button.textContent = original; }, 1200);
+            }
+        }
+
+        async function syncDashboardData() {
+            try {
+                const res = await fetch(`/herally/profile-data?user=${encodeURIComponent(user)}&role=${encodeURIComponent(role)}`);
+                if (res.ok) {
+                    const profile = await res.json();
+                    localStorage.setItem("name", profile.name || user);
+                    localStorage.setItem("email", profile.email || "");
+                    localStorage.setItem("profileImage", profile.profileImage || "");
+                }
+            } catch (e) { console.log("Sync bypassed"); }
+            
+            const n = localStorage.getItem("name") || user;
+            document.getElementById("display-name").innerText = n;
+            document.getElementById("drop-name").innerText = n;
+            document.getElementById("drop-email").innerText = localStorage.getItem("email") || "user@herally.com";
+            if(localStorage.getItem("profileImage")) document.getElementById("nav-avatar").src = localStorage.getItem("profileImage");
+        }
+
+        function loadSuggestions() {
+            const container = document.getElementById("suggestions-container");
+            const suggestions = [
+                { icon: 'droplets', text: 'Hydration goal: 2.5L' },
+                { icon: 'sun', text: '10 min morning light' }
+            ];
+            container.innerHTML = suggestions.map(s => `
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:12px; background:#f8fafc; padding:12px; border-radius:14px;">
+                    <i data-lucide="${s.icon}" style="width:16px; color:var(--primary)"></i>
+                    <span style="font-size:13px; font-weight:600">${s.text}</span>
+                </div>`).join('');
+            lucide.createIcons();
+        }
+
+        function loadSupportNotifications() {
+            fetch("/herally/notifications").then(res => res.json()).then(data => {
+                const list = data.filter(n => n.user === user);
+                document.getElementById("notif-list").innerHTML = list.map(n => `<div style="padding:10px; border-bottom:1px solid var(--border)">${n.reason}</div>`).join('') || "No new alerts.";
+            }).catch(() => document.getElementById("notif-list").innerHTML = "Local mode active.");
+        }
+
+        async function logout() { try { await fetch("/herally/logout", { method: "POST" }); } catch (error) {} localStorage.clear(); window.location.href = "login.html"; }
+    </script>
+</body>
+</html>

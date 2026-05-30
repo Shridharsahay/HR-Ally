@@ -1,0 +1,13 @@
+[
+  {
+    "id": "ATT-RAHUL-TODAY",
+    "empId": "EMP-RAHUL",
+    "name": "Rahul Sharma",
+    "department": "Engineering",
+    "date": "2026-05-30",
+    "clockIn": "09:20",
+    "clockOut": "",
+    "hours": 0,
+    "status": "Present"
+  }
+]

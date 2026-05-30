@@ -1,0 +1,74 @@
+[
+  {
+    "name": "shivani",
+    "phone": "999999999",
+    "date": "2026-04-15",
+    "reason": "hn",
+    "status": "Approved",
+    "user": "shivani",
+    "entryId": "1776143694836-671d10"
+  },
+  {
+    "name": "shivani",
+    "user": "shivani",
+    "empid": "",
+    "department": "",
+    "phone": null,
+    "date": "2026-04-29",
+    "reason": "hn",
+    "status": "Approved",
+    "entryId": "1776145111224-gorewu"
+  },
+  {
+    "name": "shivani",
+    "user": "shivani",
+    "empid": "191008",
+    "department": "Design",
+    "phone": "999999999",
+    "date": "2026-04-09",
+    "reason": "lalala",
+    "status": "Approved",
+    "entryId": "1776182158819-76sms6"
+  },
+  {
+    "name": "shivani",
+    "date": "Today",
+    "reason": "Quick Support - 1 Hour (lala)",
+    "status": "Rejected",
+    "user": "shivani",
+    "entryId": "1776182168552-zsnnuk"
+  },
+  {
+    "name": "shivani",
+    "user": "shivani",
+    "empid": "191008",
+    "department": "Design",
+    "phone": "999999999",
+    "date": "2026-04-22",
+    "reason": "hn",
+    "status": "Approved",
+    "entryId": "1776185461688-kkt5yd"
+  },
+  {
+    "name": "shivani rai",
+    "user": "shivani",
+    "empid": "",
+    "department": "",
+    "phone": null,
+    "date": "2026-04-17",
+    "reason": "painful Cramps",
+    "status": "Pending",
+    "entryId": "1776282092766-dqo3j9"
+  },
+  {
+    "name": "shivani rai",
+    "user": "shivani",
+    "empid": "",
+    "department": "",
+    "phone": null,
+    "date": "2026-04-17",
+    "reason": "dede",
+    "status": "Pending",
+    "entryId": "1776322255257-g3fiyw"
+  }
+]

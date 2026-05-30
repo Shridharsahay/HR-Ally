@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerAlly | HR Professional Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            /* Brand Color Palette */
+            --brand-purple: #6c5ce7; 
+            --brand-lavender: #a29bfe;
+            --brand-teal: #63f2cc;
+            --brand-pink: #fab1a0; /* Baby Pink Primary Accent */
+            
+            --sidebar-grad: linear-gradient(180deg, #ffffff 0%, #fff9fb 50%, #f3f0ff 100%);
+            --primary: var(--brand-purple);
+            --bg: #fcfdfe; 
+            --sidebar-w: 320px; 
+            --text-main: #2d3436;
+            --text-sub: #7f8c8d;
+            --border: #f1f2f6;
+            --card-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            --hover-shadow: 0 20px 50px rgba(250, 177, 160, 0.15);
+        }
+
+        * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+        body { font-family: 'Inter', sans-serif; background-color: var(--bg); color: var(--text-main); margin: 0; display: flex; height: 100vh; overflow: hidden; }
+
+        /* --- Sidebar UI: Larger & Branded --- */
+        .sidebar { 
+            width: var(--sidebar-w); 
+            background: var(--sidebar-grad); 
+            border-right: 1px solid var(--border); 
+            display: flex; 
+            flex-direction: column; 
+            padding: 50px 30px; 
+            z-index: 100;
+        }
+
+        .logo { 
+            font-size: 28px; 
+            font-weight: 800; 
+            color: var(--brand-purple); 
+            margin-bottom: 60px; 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+            padding-left: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-group { flex-grow: 1; }
+
+        .nav-btn { 
+            width: 100%; 
+            background: none; 
+            border: 1px solid transparent; 
+            padding: 18px 24px; 
+            border-radius: 20px; 
+            color: var(--text-sub); 
+            font-weight: 600; 
+            font-size: 16px; 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+            margin-bottom: 12px; 
+            cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            text-align: left;
+        }
+
+        .nav-btn:hover { 
+            background: #ffffff; 
+            color: var(--brand-purple); 
+            transform: translateX(8px); 
+            box-shadow: 0 10px 25px rgba(250, 177, 160, 0.2); 
+            border-color: var(--brand-pink);
+        }
+
+        .nav-btn.active { 
+            background: #ffffff; 
+            color: var(--brand-purple); 
+            box-shadow: 0 10px 30px rgba(108, 92, 231, 0.1);
+            border-color: var(--brand-lavender);
+            border-left: 6px solid var(--brand-pink);
+        }
+
+        .nav-btn i { width: 22px; stroke-width: 2.5px; }
+
+        .sidebar-divider {
+            height: 1px;
+            background: radial-gradient(circle, var(--brand-pink) 0%, transparent 100%);
+            margin: 25px 0;
+            width: 100%;
+            opacity: 0.4;
+        }
+
+        .logout { 
+            background: #fff0f0; 
+            color: #ff4757; 
+            border: none; 
+            padding: 18px; 
+            border-radius: 20px; 
+            font-weight: 700; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px; 
+            transition: 0.3s;
+        }
+
+        .logout:hover { background: #ff4757; color: white; transform: translateY(-3px); }
+
+        .main-view { flex-grow: 1; padding: 40px 60px; overflow-y: auto; }
+        .header { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 40px; 
+            border-bottom: 1px solid var(--border); 
+            padding-bottom: 30px; 
+        }
+        .header h2 { margin: 0; font-size: 32px; font-weight: 800; color: var(--brand-purple); letter-spacing: -1px; }
+
+        .section-header { 
+            margin: 30px 0 25px 0; 
+            font-size: 13px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            color: var(--brand-pink); 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+        }
+        .section-header::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+        #data { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 30px; }
+        .card { 
+            background: #fff; 
+            border: 1px solid var(--border); 
+            border-radius: 32px; 
+            padding: 35px; 
+            box-shadow: var(--card-shadow); 
+            transition: all 0.4s ease; 
+            position: relative;
+            overflow: hidden;
+        }
+        .card:hover { transform: translateY(-10px); box-shadow: var(--hover-shadow); border-color: var(--brand-lavender); }
+
+        .tag {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .tag-consult { background: #f3f0ff; color: var(--brand-purple); }
+        .tag-leave { background: #fff5e6; color: #e67e22; }
+        .tag-update { background: #e8faf4; color: #20c997; }
+
+        .card b { display: block; margin-bottom: 12px; font-size: 18px; font-weight: 700; color: var(--text-main); }
+        .card .info { font-size: 15px; color: var(--text-sub); line-height: 1.6; margin-bottom: 8px; }
+
+        .action-group { display: flex; gap: 15px; margin-top: 30px; }
+        .btn-pill { 
+            flex: 1; 
+            padding: 14px 22px; 
+            border-radius: 100px; 
+            font-weight: 700; 
+            font-size: 14px; 
+            cursor: pointer; 
+            border: none; 
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-approve { background: var(--brand-purple); color: white; box-shadow: 0 8px 20px rgba(108, 92, 231, 0.2); }
+        .btn-approve:hover { background: #5649c1; transform: scale(1.03); }
+        .btn-reject { background: #f8f9fa; color: var(--text-sub); border: 1px solid var(--border); }
+        .btn-reject:hover { background: #fff0f0; color: #ff4757; border-color: #ffb8b8; }
+
+        select { width: 100%; padding: 16px; border-radius: 20px; border: 1.5px solid var(--border); background: #fdfdfd; margin-bottom: 20px; font-family: inherit; font-weight: 600; outline: none; }
+    </style>
+</head>
+
+<body>
+
+    <nav class="sidebar">
+        <div class="logo"><i data-lucide="flower"></i> HerAlly HR</div>
+        
+        <div class="nav-group">
+            <button class="nav-btn" onclick="setActive(this); loadConsult()">
+                <i data-lucide="stethoscope"></i> Consultation Requests
+            </button>
+            <button class="nav-btn" onclick="setActive(this); loadLeave()">
+                <i data-lucide="calendar-days"></i> Leave Requests
+            </button>
+            <button class="nav-btn" onclick="setActive(this); loadUpdates()">
+                <i data-lucide="bell-ring"></i> Updates & Activity
+            </button>
+            <button class="nav-btn" onclick="window.location.href='leave-history.html'">
+                <i data-lucide="clock"></i> Leave History
+            </button>
+        </div>
+
+        <div class="sidebar-divider"></div>
+
+        <button class="logout" onclick="logout()">
+            <i data-lucide="log-out"></i> Logout
+        </button>
+    </nav>
+
+    <main class="main-view">
+        <div class="header">
+            <h2>Administration</h2>
+            <div id="current-date" style="font-weight: 700; color: var(--brand-pink); font-size: 14px; background: white; padding: 10px 20px; border-radius: 15px; border: 1px solid var(--border);"></div>
+        </div>
+
+        <div id="section-title" class="section-header">Dashboard Hub</div>
+        
+        <div id="data">
+            <div style="text-align: center; grid-column: 1/-1; padding: 140px; color: var(--text-sub);">
+                <i data-lucide="layout-dashboard" style="width: 60px; height: 60px; margin-bottom: 25px; opacity: 0.15; color: var(--brand-purple);"></i>
+                <p style="font-weight: 500; font-size: 18px;">Select a module from the sidebar to manage requests.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        document.getElementById('current-date').innerText = new Date().toDateString();
+
+        function setActive(btn) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        if(localStorage.getItem("role") !== "hr") window.location.href = "login.html";
+
+        function loadConsult(){
+            document.getElementById("section-title").innerText = "Employee Consultations";
+            fetch("/herally/consult-data").then(res=>res.json()).then(data=>{
+                let output=""
+                data.forEach((item,index)=>{
+                    output+=`
+                    <div class="card">
+                        <span class="tag tag-consult">Consult</span>
+                        <b>${item.name}</b>
+                        <div class="info"><strong>Type:</strong> ${item.type}</div>
+                        <div class="info"><strong>Reason:</strong> ${item.reason}</div>
+                        <div class="action-group">
+                            <button class="btn-pill btn-approve" onclick="showDoctor('${item.entryId || index}', ${index})">Approve</button>
+                            <button class="btn-pill btn-reject" onclick="reject('${item.entryId || index}')">Reject</button>
+                        </div>
+                        <div id="doc${index}" style="margin-top:20px"></div>
+                    </div>`
+                })
+                document.getElementById("data").innerHTML=output || "<p>No consultations found.</p>";
+            })
+        }
+
+        function showDoctor(entryId, index){
+            document.getElementById("doc"+index).innerHTML=`
+                <select id="doctor${index}">
+                    <option value="Dr Sharma|Gynecologist|9876543210">Dr Sharma - Company Doctor</option>
+                    <option value="Dr Mehta|Gynecologist|9876543211">Dr Mehta - Nearby Specialist</option>
+                </select>
+                <button class="btn-pill btn-approve" style="width:100%" onclick="confirmDoctor('${entryId}', ${index})">Confirm Appointment</button>`
+        }
+
+        function confirmDoctor(entryId, index){
+            let doctor=document.getElementById("doctor"+index).value;
+            fetch("/herally/consult-action",{
+                method:"POST", headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({entryId, status:"Accepted", doctor})
+            }).then(()=>loadConsult());
+        }
+
+        function reject(entryId){
+            fetch("/herally/consult-action",{
+                method:"POST", headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({entryId, status:"Rejected"})
+            }).then(()=>loadConsult());
+        }
+
+        /* --- Updated loadLeave with Date instead of Type --- */
+        function loadLeave(){
+            document.getElementById("section-title").innerText = "Leave Management";
+            fetch("/herally/leave-requests").then(res=>res.json()).then(data=>{
+                const pendingLeaves = data.filter(item => (item.status || "Pending") === "Pending");
+                let output=""
+                pendingLeaves.forEach((item,index)=>{
+                    output+=`
+                    <div class="card">
+                        <span class="tag tag-leave">Leave</span>
+                        <b>${item.name}</b>
+                        <div class="info"><strong>Type:</strong> ${item.leaveType || "Regular"}</div>
+                        <div class="info"><strong>Date:</strong> ${item.date}</div>
+                        <div class="info"><strong>Reason:</strong> ${item.reason}</div>
+                        <div class="action-group">
+                            <button class="btn-pill btn-approve" onclick="approveLeave('${item.entryId || index}')">Approve</button>
+                            <button class="btn-pill btn-reject" onclick="rejectLeave('${item.entryId || index}')">Reject</button>
+                        </div>
+                    </div>`
+                })
+                document.getElementById("data").innerHTML=output || "<p>No leave requests pending.</p>";
+            })
+        }
+
+        function approveLeave(entryId){
+            fetch("/herally/leave-action",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({entryId, status:"Approved"}) }).then(()=>loadLeave());
+        }
+
+        function rejectLeave(entryId){
+            fetch("/herally/leave-action",{ method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({entryId, status:"Rejected"}) }).then(()=>loadLeave());
+        }
+
+        function loadUpdates(){
+            document.getElementById("section-title").innerText = "Recent System Updates";
+            fetch("/herally/period-data").then(res=>res.json()).then(data=>{
+                let output=""
+                data.forEach((item,index)=>{
+                    output+=`
+                    <div class="card" style="border-top: 4px solid var(--brand-pink)">
+                        <span class="tag tag-update">Update</span>
+                        <div style="font-size:16px; font-weight:600; line-height:1.5">${item.reason}</div>
+                        <button class="btn-pill btn-reject" style="margin-top:25px; width:100%;" onclick="seen('${item.entryId || index}')">Mark as Read</button>
+                    </div>`
+                })
+                document.getElementById("data").innerHTML=output || "<p>No recent activity.</p>";
+            })
+        }
+
+        function seen(entryId){
+            fetch("/herally/hr-seen",{
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({entryId})
+            })
+            .then(()=>loadUpdates())
+        }
+
+        async function logout(){ try { await fetch("/herally/logout", { method: "POST" }); } catch (error) {} localStorage.clear(); window.location.href="login.html"; }
+    </script>
+</body>
+</html>

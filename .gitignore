@@ -1,0 +1,16 @@
+.env
+users.json
+*.db
+*.db-wal
+*.db-shm
+*.db-journal*
+*.backup
+node_modules/
+logs/
+temp/
+uploads/
+*.zip
+*.7z
+*.rar
+*.backup*
+*.db.backup*

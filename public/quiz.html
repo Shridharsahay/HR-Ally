@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz | HerAlly</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --baby-pink: #f8a5c2;
+            --soft-pink: #ff99cc;
+            --lavender: #a29bfe;
+            --soft-purple: #6c5ce7;
+            --teal: #81ecec;
+            --bg-light: #fff7fb;
+            --glass: rgba(255, 255, 255, 0.9);
+            --correct: #10b981;
+            --wrong: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #2d3436;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--baby-pink), var(--lavender));
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 25s infinite alternate;
+        }
+        .blob-2 {
+            bottom: -150px;
+            right: -150px;
+            background: linear-gradient(135deg, var(--teal), var(--soft-pink));
+            animation-delay: -7s;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(15%, 15%) rotate(60deg); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Glassmorphism Card */
+        .quiz-card {
+            width: 90%;
+            max-width: 700px; /* Wider for laptop friendliness */
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 50px;
+            border-radius: 32px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 20px 50px rgba(108, 92, 231, 0.1);
+            animation: fadeIn 0.8s ease-out;
+            position: relative;
+            margin: 20px;
+        }
+
+        /* Quiz Header */
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        .quiz-header h1 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--soft-purple);
+            font-weight: 700;
+        }
+
+        /* Progress Bar */
+        .progress-wrapper {
+            margin-bottom: 35px;
+        }
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: #636e72;
+            margin-bottom: 10px;
+        }
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(0,0,0,0.04);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        #progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--soft-purple), var(--soft-pink));
+            width: 0%;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            border-radius: 20px;
+        }
+
+        /* Question Section */
+        h2#question {
+            font-size: 24px;
+            font-weight: 700;
+            line-height: 1.4;
+            color: #2d3436;
+            margin-bottom: 30px;
+        }
+
+        /* Options Buttons */
+        #options {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two-column layout for laptops */
+            gap: 16px;
+        }
+        @media (max-width: 600px) {
+            #options { grid-template-columns: 1fr; }
+        }
+
+        #options button {
+            padding: 18px 25px;
+            background: white;
+            border: 1.5px solid rgba(0,0,0,0.05);
+            border-radius: 18px;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 500;
+            color: #4b5563;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+        #options button:hover {
+            transform: translateY(-3px);
+            border-color: var(--lavender);
+            background: #fcfaff;
+            box-shadow: 0 8px 15px rgba(108, 92, 231, 0.08);
+        }
+
+        /* Result Section UI */
+        #result {
+            margin-top: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .result-header {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+        .correct-badge { background: #ecfdf5; color: #10b981; border: 1px solid #10b981; }
+        .wrong-badge { background: #fef2f2; color: #ef4444; border: 1px solid #ef4444; }
+
+        .info-card {
+            background: white;
+            padding: 20px;
+            border-radius: 18px;
+            border: 1px solid rgba(0,0,0,0.04);
+            text-align: left;
+        }
+        .info-label {
+            display: block;
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--soft-purple);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .info-text { font-size: 15px; color: #4b5563; line-height: 1.6; }
+
+        .article-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--teal), var(--lavender));
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 14px;
+            width: fit-content;
+            transition: 0.3s;
+        }
+        .article-btn:hover { transform: translateX(5px); filter: brightness(1.05); }
+
+        /* Next Button */
+        #nextBtn {
+            margin-top: 30px;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--soft-purple), var(--lavender));
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(108, 92, 231, 0.2);
+            transition: 0.3s;
+        }
+        #nextBtn:hover { transform: translateY(-2px); box-shadow: 0 15px 25px rgba(108, 92, 231, 0.3); }
+
+    </style>
+</head>
+<body>
+    <div class="blob"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="quiz-card">
+        <div class="quiz-header">
+            <h1>HerAlly Awareness Quiz</h1>
+        </div>
+
+        <div class="progress-wrapper">
+            <div class="progress-info">
+                <span>Quiz Progress</span>
+                <span id="progressText">Question 1</span>
+            </div>
+            <div class="progress-container">
+                <div id="progress"></div>
+            </div>
+        </div>
+
+        <h2 id="question">Loading current module...</h2>
+        
+        <div id="options"></div>
+        
+        <div id="result"></div>
+        
+        <button id="nextBtn" onclick="nextQuestion()" style="display:none">Continue to Next Question</button>
+    </div>
+
+    <script src="quiz.js"></script>
+
+    <script>
+        // UI Observer to keep progress text updated
+        function updateProgressUI() {
+            if (typeof current !== 'undefined' && typeof questions !== 'undefined') {
+                document.getElementById("progressText").innerText = `Question ${current + 1} of ${questions.length}`;
+            }
+        }
+        setInterval(updateProgressUI, 500);
+    </script>
+</body>
+</html>

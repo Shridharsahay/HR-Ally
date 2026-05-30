@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Role | HerAlly</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --baby-pink: #f8a5c2;
+            --soft-pink: #ff99cc;
+            --lavender: #a29bfe;
+            --soft-purple: #6c5ce7;
+            --teal: #81ecec;
+            --bg-light: #fff7fb;
+            --glass: rgba(255, 255, 255, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: #2d3436;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Blobs */
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: linear-gradient(135deg, var(--baby-pink), var(--lavender));
+            filter: blur(100px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.5;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-2 {
+            bottom: -150px;
+            right: -100px;
+            background: linear-gradient(135deg, var(--teal), var(--soft-pink));
+            animation-delay: -5s;
+        }
+
+        @keyframes move {
+            from { transform: translate(-10%, -10%) rotate(0deg); }
+            to { transform: translate(10%, 10%) rotate(45deg); }
+        }
+
+        /* Main Container */
+        .container {
+            width: 90%;
+            max-width: 900px;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header Section */
+        .header {
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header p {
+            color: #636e72;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--soft-purple), var(--soft-pink));
+            margin: 20px auto 0;
+            border-radius: 10px;
+            opacity: 0.3;
+        }
+
+        /* Role Cards Layout */
+        .role-selection {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        /* Card Design */
+        .role-card {
+            flex: 1;
+            max-width: 320px;
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .role-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(108, 92, 231, 0.15);
+            border-color: var(--lavender);
+            background: white;
+        }
+
+        .role-card:hover .icon-wrapper {
+            transform: scale(1.1) rotate(-5deg);
+            background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
+            color: white;
+        }
+
+        /* Icon Wrapper */
+        .icon-wrapper {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+            transition: all 0.4s ease;
+            color: var(--soft-purple);
+        }
+
+        .role-card h2 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #2d3436;
+        }
+
+        .role-card p {
+            font-size: 14px;
+            color: #636e72;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .role-selection {
+                flex-direction: column;
+                align-items: center;
+            }
+            .role-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            .header h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="blob"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <header class="header">
+            <h1>✦ Awareness Quiz</h1>
+            <p>Select your role to personalize your awareness journey</p>
+            <div class="divider"></div>
+        </header>
+
+        <div class="role-selection">
+            <div class="role-card" onclick="startQuiz('women')">
+                <div class="icon-wrapper">♀</div>
+                <h2>Female</h2>
+                <p>Focused on specialized women's health awareness and wellbeing</p>
+            </div>
+
+            <div class="role-card" onclick="startQuiz('men')">
+                <div class="icon-wrapper">🛡️</div>
+                <h2>Male</h2>
+                <p>Focused on becoming an ally, support systems, and awareness</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function startQuiz(type) {
+            localStorage.setItem("quizType", type);
+            // Subtle delay for a professional transition feel
+            setTimeout(() => {
+                window.location.href = "quiz.html";
+            }, 200);
+        }
+    </script>
+</body>
+</html>

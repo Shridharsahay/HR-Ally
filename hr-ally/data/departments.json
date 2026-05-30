@@ -1,0 +1,18 @@
+[
+  {
+    "id": "DEP-HR",
+    "name": "Human Resources",
+    "headId": "EMP-HR",
+    "head": "Neha Iyer",
+    "budget": 4000000,
+    "description": "People operations, employee support, and workplace policy."
+  },
+  {
+    "id": "DEP-ENG",
+    "name": "Engineering",
+    "headId": "EMP-RAHUL",
+    "head": "Rahul Sharma",
+    "budget": 2500000,
+    "description": "Product engineering and platform delivery."
+  }
+]

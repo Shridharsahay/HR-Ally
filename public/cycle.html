@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerAlly | Premium Cycle Analytics</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --primary: #6c5ce7;
+            --secondary: #ff4d88;
+            --period: #ff7675;
+            --follicular: #55efc4;
+            --ovulation: #fab1a0;
+            --luteal: #a29bfe;
+            --glass: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --text-main: #1a1a1a;
+            --text-sub: #636e72;
+        }
+
+        * { box-sizing: border-box; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            background: linear-gradient(-45deg, #fdfcfb, #e2d1c3, #fff0f5, #f5f7fb);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center; gap: 10px;
+        }
+
+        .nav-item {
+            padding: 14px 18px;
+            border-radius: 16px;
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center; gap: 12px;
+            cursor: pointer;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            transform: translateX(8px);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .welcome h1 { font-size: 32px; margin: 0; font-weight: 800; color: var(--text-dark); }
+        .welcome p { color: var(--text-sub); margin-top: 5px; }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 25px;
+        }
+
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .ring-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 10px;
+        }
+
+        svg.progress-ring { transform: rotate(-90deg); }
+
+        .progress-ring__circle {
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+
+        .ring-text {
+            position: absolute;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .ring-text span { display: block; font-size: 36px; font-weight: 800; color: var(--primary); }
+        .ring-text small { color: var(--text-sub); font-size: 12px; text-transform: uppercase; }
+
+        .phase-timeline {
+            display: flex;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0 10px;
+            background: #eee;
+        }
+        .pt-period { width: 18%; background: var(--period); }
+        .pt-follicular { width: 28%; background: var(--follicular); }
+        .pt-ovulation { width: 11%; background: var(--ovulation); }
+        .pt-luteal { width: 43%; background: var(--luteal); }
+
+        .phase-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: var(--text-sub);
+            font-weight: 700;
+        }
+
+        .insight-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .icon-box {
+            width: 45px; height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center; justify-content: center;
+            color: white;
+        }
+
+        #setup { text-align: center; max-width: 400px; margin: 100px auto; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        input {
+            width: 100%; padding: 15px; border-radius: 15px; border: 1px solid #ddd;
+            background: rgba(255,255,255,0.8); outline: none; font-size: 16px;
+        }
+        input.error { border-color: var(--secondary); box-shadow: 0 0 0 4px rgba(255, 77, 136, 0.08); }
+
+        .btn-premium {
+            width: 100%; padding: 16px; border-radius: 18px; border: none;
+            background: var(--primary); color: white; font-weight: 700;
+            font-size: 16px; cursor: pointer; box-shadow: 0 10px 20px rgba(108, 92, 231, 0.3);
+        }
+
+        .form-message {
+            display: none;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 14px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.8);
+        }
+        .form-message.show { display: block; }
+        .form-message.error { color: #c73b72; }
+
+        .calendar {
+            display: grid; grid-template-columns: repeat(7, 1fr);
+            gap: 10px; margin-top: 20px;
+        }
+
+        .day {
+            aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center;
+            border-radius: 14px; font-size: 13px; font-weight: 600;
+            background: rgba(255,255,255,0.4); border: 1px solid transparent;
+        }
+
+        .day.today { border: 2px solid var(--primary); transform: scale(1.1); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .day.period { background: var(--period); color: white; }
+        .day.follicular { background: var(--follicular); }
+        .day.ovulation { background: var(--ovulation); }
+        .day.luteal { background: var(--luteal); color: white; }
+
+        .edit-badge {
+            position: absolute; top: 15px; right: 15px;
+            font-size: 10px; background: white; padding: 5px 10px;
+            border-radius: 20px; cursor: pointer; font-weight: 700;
+            color: var(--primary); border: 1px solid #eee;
+        }
+
+        @media (max-width: 1024px) {
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .sidebar { width: 80px; }
+            .logo span, .nav-item span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">
+            <i data-lucide="sparkles"></i> <span>HerAlly</span>
+        </div>
+        <div class="nav-item" onclick="location.href='index.html'"><i data-lucide="layout-dashboard"></i> <span>Overview</span></div>
+        <div class="nav-item active"><i data-lucide="calendar"></i> <span>Cycle Tracker</span></div>
+        <div class="nav-item" onclick="location.href='consultation.html'"><i data-lucide="user-round"></i> <span>Consultation</span></div>
+        <div style="flex-grow: 1;"></div>
+        <div class="nav-item" onclick="editCycle()"><i data-lucide="settings"></i> <span>Settings</span></div>
+    </nav>
+
+    <main class="main-content">
+        <div id="setup">
+            <div class="welcome">
+                <h1>Cycle Setup</h1>
+                <p>Enter your details to correct or start your tracking.</p>
+            </div>
+            <br>
+            <div class="input-group">
+                <label style="font-size: 12px; color: var(--text-sub); margin-left: 5px;">Last Period Start Date</label>
+                <input type="date" id="start">
+            </div>
+            <div class="input-group">
+                <label style="font-size: 12px; color: var(--text-sub); margin-left: 5px;">Cycle Length (Days)</label>
+                <input type="number" id="cycle" value="28" placeholder="Cycle Length" min="15" max="60">
+            </div>
+            <button class="btn-premium" onclick="saveCycle()">Save Analytics</button>
+            <div id="cycleMessage" class="form-message"></div>
+            <p onclick="loadTracker()" id="cancel-edit" style="display:none; cursor:pointer; font-size: 12px; margin-top: 15px; text-decoration: underline; color: var(--text-sub);">Cancel and Go Back</p>
+        </div>
+
+        <div id="tracker" style="display:none;">
+            <div class="header-section">
+                <div class="welcome">
+                    <h1 id="user-greet">Hello!</h1>
+                    <p id="cycle-summary">Your body is in its natural rhythm.</p>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="glass-card">
+                    <div class="edit-badge" onclick="editCycle()">Edit Data</div>
+                    <div class="ring-container">
+                        <svg class="progress-ring" width="180" height="180">
+                            <circle stroke="#eee" stroke-width="12" fill="transparent" r="70" cx="90" cy="90"/>
+                            <circle class="progress-ring__circle" id="circle-progress" stroke="url(#gradient)" stroke-width="12" fill="transparent" r="70" cx="90" cy="90"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#6c5ce7" />
+                                    <stop offset="100%" stop-color="#ff4d88" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="ring-text">
+                            <span id="day-num">0</span>
+                            <small>Day</small>
+                        </div>
+                    </div>
+                    <h3 id="phase-label" style="text-align:center; margin:0; color:var(--primary);">--</h3>
+                    
+                    <div class="phase-timeline">
+                        <div class="pt-period"></div>
+                        <div class="pt-follicular"></div>
+                        <div class="pt-ovulation"></div>
+                        <div class="pt-luteal"></div>
+                    </div>
+                    <div class="phase-labels">
+                        <span>Period</span>
+                        <span>Foll.</span>
+                        <span>Ovu.</span>
+                        <span>Luteal</span>
+                    </div>
+
+                    <p id="next-period" style="text-align:center; font-size:11px; color:var(--text-sub); margin-top: 15px;"></p>
+                </div>
+
+                <div class="glass-card" style="animation-delay: 0.2s;">
+                    <div class="insight-item">
+                        <div class="icon-box" style="background:var(--ovulation)"><i data-lucide="flame"></i></div>
+                        <div>
+                            <div style="font-size:12px; color:var(--text-sub)">Fertility Window</div>
+                            <b id="fertility-status">Tracking...</b>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="icon-box" style="background:var(--primary-light); background-color:#a29bfe;"><i data-lucide="smile"></i></div>
+                        <div>
+                            <div style="font-size:12px; color:var(--text-sub)">Mood Suggestion</div>
+                            <b id="mood-text">Relax and Recharge</b>
+                        </div>
+                    </div>
+                    <div class="insight-item">
+                        <div class="icon-box" style="background:var(--follicular)"><i data-lucide="leaf"></i></div>
+                        <div>
+                            <div style="font-size:12px; color:var(--text-sub)">Health Tip</div>
+                            <b id="health-tip">Drink more water today</b>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="animation-delay: 0.4s;">
+                    <h4 style="margin:0">Monthly View</h4>
+                    <div class="calendar" id="calendar"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+        const currentUser = localStorage.getItem("user");
+        const currentRole = localStorage.getItem("role") || "employee";
+        const MIN_CYCLE_DAYS = 15;
+        const MAX_CYCLE_DAYS = 60;
+
+        function getValidCycleLength(rawValue) {
+            const parsed = Number.parseInt(rawValue, 10);
+            return Number.isInteger(parsed) && parsed >= MIN_CYCLE_DAYS && parsed <= MAX_CYCLE_DAYS ? parsed : 28;
+        }
+
+        function getCycleDayOffset(targetDate, startDate, cycleLength) {
+            const diffDays = Math.floor((targetDate - startDate) / (1000 * 60 * 60 * 24));
+            return ((diffDays % cycleLength) + cycleLength) % cycleLength;
+        }
+
+        function getPhaseByDay(dayIndex) {
+            if (dayIndex <= 4) {
+                return {
+                    phase: "Period Phase",
+                    mood: "Be gentle with yourself",
+                    tip: "Iron-rich foods are best now",
+                    fertility: "Low Probability",
+                    className: "period"
+                };
+            }
+
+            if (dayIndex <= 12) {
+                return {
+                    phase: "Follicular Phase",
+                    mood: "Energy is rising",
+                    tip: "Great time for cardio",
+                    fertility: dayIndex > 9 ? "High Probability" : "Low Probability",
+                    className: "follicular"
+                };
+            }
+
+            if (dayIndex <= 15) {
+                return {
+                    phase: "Ovulation Phase",
+                    mood: "Feeling confident",
+                    tip: "Stay active and social",
+                    fertility: "Peak Probability",
+                    className: "ovulation"
+                };
+            }
+
+            return {
+                phase: "Luteal Phase",
+                mood: "Reflective and cozy",
+                tip: "Magnesium helps with sleep",
+                fertility: "Low Probability",
+                className: "luteal"
+            };
+        }
+
+        function setMessage(type, text) {
+            const box = document.getElementById("cycleMessage");
+            box.className = "form-message show " + type;
+            box.innerText = text;
+        }
+
+        function clearMessage() {
+            const box = document.getElementById("cycleMessage");
+            box.className = "form-message";
+            box.innerText = "";
+        }
+
+        async function saveCycle() {
+            const startInput = document.getElementById("start");
+            const cycleInput = document.getElementById("cycle");
+            const start = startInput.value;
+            const cycle = getValidCycleLength(cycleInput.value);
+
+            clearMessage();
+            startInput.classList.remove("error");
+            cycleInput.classList.remove("error");
+
+            if (!start) {
+                startInput.classList.add("error");
+                return setMessage("error", "Please select a date.");
+            }
+
+            if (Number.parseInt(cycleInput.value, 10) !== cycle) {
+                cycleInput.classList.add("error");
+                return setMessage("error", `Cycle length must be between ${MIN_CYCLE_DAYS} and ${MAX_CYCLE_DAYS} days.`);
+            }
+
+            cycleInput.value = cycle;
+            localStorage.setItem("cycleStart", start);
+            localStorage.setItem("cycleLength", String(cycle));
+
+            if (currentUser && currentRole === "employee") {
+                try {
+                    const res = await fetch("/herally/cycle", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            user: currentUser,
+                            role: currentRole,
+                            cycleStart: start,
+                            cycleLength: String(cycle)
+                        })
+                    });
+
+                    if (!res.ok) {
+                        setMessage("error", await res.text() || "Unable to save cycle data.");
+                        return;
+                    }
+                } catch (error) {
+                    setMessage("error", "Unable to save cycle data right now.");
+                    return;
+                }
+            }
+
+            loadTracker();
+        }
+
+        function editCycle() {
+            const startInput = document.getElementById("start");
+            const cycleInput = document.getElementById("cycle");
+
+            clearMessage();
+            startInput.classList.remove("error");
+            cycleInput.classList.remove("error");
+            document.getElementById("setup").style.display = "block";
+            document.getElementById("tracker").style.display = "none";
+
+            if (localStorage.getItem("cycleStart")) {
+                document.getElementById("cancel-edit").style.display = "block";
+                startInput.value = localStorage.getItem("cycleStart");
+                cycleInput.value = getValidCycleLength(localStorage.getItem("cycleLength"));
+            } else {
+                document.getElementById("cancel-edit").style.display = "none";
+                startInput.value = "";
+                cycleInput.value = 28;
+            }
+        }
+
+        function setProgress(percent) {
+            const circle = document.getElementById("circle-progress");
+            const radius = circle.r.baseVal.value;
+            const circumference = radius * 2 * Math.PI;
+            circle.style.strokeDasharray = `${circumference} ${circumference}`;
+            circle.style.strokeDashoffset = circumference - (percent / 100 * circumference);
+        }
+
+        function loadTracker() {
+            const start = localStorage.getItem("cycleStart");
+            const cycle = getValidCycleLength(localStorage.getItem("cycleLength"));
+
+            if (!start) {
+                editCycle();
+                return;
+            }
+
+            const startDate = new Date(start);
+
+            if (Number.isNaN(startDate.getTime())) {
+                localStorage.removeItem("cycleStart");
+                editCycle();
+                return setMessage("error", "Your saved cycle date was invalid. Please enter it again.");
+            }
+
+            document.getElementById("setup").style.display = "none";
+            document.getElementById("tracker").style.display = "block";
+
+            const today = new Date();
+            const diff = getCycleDayOffset(today, startDate, cycle);
+            const phaseInfo = getPhaseByDay(diff);
+
+            document.getElementById("day-num").innerText = diff + 1;
+            document.getElementById("phase-label").innerText = phaseInfo.phase;
+            document.getElementById("mood-text").innerText = phaseInfo.mood;
+            document.getElementById("health-tip").innerText = phaseInfo.tip;
+            document.getElementById("fertility-status").innerText = phaseInfo.fertility;
+            setProgress(((diff + 1) / cycle) * 100);
+
+            const next = new Date(startDate);
+            const totalDaysPassed = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+            const cyclesNeeded = totalDaysPassed >= 0 ? Math.floor(totalDaysPassed / cycle) + 1 : 0;
+            next.setDate(startDate.getDate() + (cyclesNeeded * cycle));
+            document.getElementById("next-period").innerText = "Next Cycle Starts: " + next.toDateString();
+            document.getElementById("cycle-summary").innerText = `You are in your ${phaseInfo.phase.toLowerCase()} with a ${cycle}-day cycle.`;
+            document.getElementById("user-greet").innerText = currentUser ? `Hello, ${currentUser}!` : "Hello!";
+
+            generateCalendar(startDate, cycle);
+        }
+
+        async function syncCycleFromServer() {
+            if (!currentUser || currentRole !== "employee") {
+                loadTracker();
+                return;
+            }
+
+            try {
+                const res = await fetch(`/herally/cycle-data?user=${encodeURIComponent(currentUser)}&role=${encodeURIComponent(currentRole)}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data.cycleStart) {
+                        localStorage.setItem("cycleStart", data.cycleStart);
+                    }
+                    localStorage.setItem("cycleLength", String(getValidCycleLength(data.cycleLength)));
+                }
+            } catch (error) {
+                console.log("Cycle sync error", error);
+            }
+
+            loadTracker();
+        }
+
+        function generateCalendar(start, cycle) {
+            const cal = document.getElementById("calendar");
+            const todayStr = new Date().toDateString();
+            const totalDays = Math.max(28, Math.min(cycle, 35));
+            cal.innerHTML = "";
+
+            for (let i = 0; i < totalDays; i++) {
+                const div = document.createElement("div");
+                const date = new Date(start);
+                date.setDate(date.getDate() + i);
+
+                const diff = getCycleDayOffset(date, start, cycle);
+                const phaseInfo = getPhaseByDay(diff);
+
+                div.classList.add("day", phaseInfo.className);
+                div.innerText = date.getDate();
+
+                if (date.toDateString() === todayStr) {
+                    div.classList.add("today");
+                }
+
+                cal.appendChild(div);
+            }
+        }
+
+        syncCycleFromServer();
+    </script>
+</body>
+</html>

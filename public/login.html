@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerAlly | Premium Login</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --baby-pink: #f8a5c2;
+            --soft-pink: #ff99cc;
+            --lavender: #a29bfe;
+            --soft-purple: #6c5ce7;
+            --teal: #81ecec;
+            --bg-light: #fff7fb;
+            --text-dark: #2d3436;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--bg-light);
+            position: relative;
+        }
+
+        /* Animated Background Blobs */
+        .blob-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            filter: blur(80px);
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.6;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-1 { width: 400px; height: 400px; background: var(--baby-pink); top: -10%; left: -10%; }
+        .blob-2 { width: 500px; height: 500px; background: var(--lavender); bottom: -10%; right: -10%; animation-delay: -5s; }
+        .blob-3 { width: 300px; height: 300px; background: var(--teal); top: 40%; left: 30%; animation-delay: -2s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        /* Text-Based Logo Styling - Updated for Dancing Script */
+        .logo-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem; /* Increased size to match the elegant look */
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--soft-purple), var(--soft-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            display: inline-block;
+            letter-spacing: -1px;
+            filter: drop-shadow(0 4px 10px rgba(108, 92, 231, 0.15));
+        }
+
+        /* Main Card */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 420px;
+            padding: 50px 40px;
+            border-radius: 30px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        h2 {
+            font-weight: 700;
+            color: var(--text-dark);
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            font-size: 15px;
+            color: #636e72;
+            margin-bottom: 35px;
+        }
+
+        /* Role Toggle */
+        .role-box {
+            display: flex;
+            background: rgba(0,0,0,0.05);
+            border-radius: 16px;
+            padding: 5px;
+            margin-bottom: 30px;
+            gap: 5px;
+        }
+
+        .role-box button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+            background: transparent;
+            font-weight: 600;
+            font-size: 14px;
+            color: #636e72;
+            transition: var(--transition);
+        }
+
+        .role-box button.active {
+            color: white;
+            background: linear-gradient(135deg, var(--soft-purple), var(--lavender));
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+
+        /* Inputs */
+        .input-box {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--soft-purple);
+            margin-bottom: 8px;
+            margin-left: 5px;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 15px;
+            border: 1.5px solid transparent;
+            outline: none;
+            font-size: 15px;
+            transition: var(--transition);
+        }
+
+        .input-box input:focus {
+            border-color: var(--soft-pink);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(255, 153, 204, 0.15);
+        }
+
+        .input-box input.error {
+            border-color: #ff7675;
+        }
+
+        /* Message */
+        .message {
+            display: none;
+            font-size: 13px;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .message.show { display: block; }
+        .message.error { background: #fff5f5; color: #d63031; }
+        .message.success { background: #f0fff4; color: #27ae60; }
+
+        /* Login Button */
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--soft-pink), var(--soft-purple));
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 153, 204, 0.4);
+            transition: var(--transition);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(255, 153, 204, 0.5);
+        }
+
+        .extra {
+            margin-top: 25px;
+            font-size: 14px;
+        }
+
+        .extra a {
+            color: var(--soft-purple);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="blob-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <div class="logo-text">HerAlly</div>
+
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Login to continue your wellness journey.</p>
+
+        <div class="role-box">
+            <button id="empBtn" class="active" onclick="selectRole('employee')">Employee</button>
+            <button id="hrBtn" onclick="selectRole('hr')">HR</button>
+        </div>
+
+        <div class="input-box">
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+        </div>
+
+        <div class="input-box">
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password">
+        </div>
+
+        <button class="login-btn" onclick="login()">Login</button>
+        <div id="formMessage" class="message"></div>
+
+        <div class="extra">
+            <p>New to HerAlly? <a href="register.html">Create Account</a></p>
+        </div>
+    </div>
+
+    <script>
+        let role = "employee";
+        let isSubmitting = false;
+
+        function selectRole(r){
+            role = r;
+            clearMessage();
+            clearErrors();
+            document.getElementById("empBtn").classList.toggle("active", r === 'employee');
+            document.getElementById("hrBtn").classList.toggle("active", r === 'hr');
+        }
+
+        function setMessage(type, text){
+            let box = document.getElementById("formMessage");
+            box.className = "message show " + type;
+            box.innerText = text;
+        }
+
+        function clearMessage(){
+            let box = document.getElementById("formMessage");
+            box.className = "message";
+            box.innerText = "";
+        }
+
+        function clearErrors(){
+            document.getElementById("username").classList.remove("error");
+            document.getElementById("password").classList.remove("error");
+        }
+
+        function setLoading(loading){
+            let button = document.querySelector(".login-btn");
+            button.disabled = loading;
+            button.innerHTML = loading ? "Logging in..." : "Login";
+            isSubmitting = loading;
+        }
+
+        async function login(){
+            if(isSubmitting) return;
+            let uInput = document.getElementById("username");
+            let pInput = document.getElementById("password");
+            let u = uInput.value.trim();
+            let p = pInput.value;
+
+            clearMessage();
+            clearErrors();
+
+            if(!u || !p){
+                if(!u) uInput.classList.add("error");
+                if(!p) pInput.classList.add("error");
+                setMessage("error","Please fill all fields.");
+                return;
+            }
+
+            setLoading(true);
+            try{
+                let res = await fetch("/herally/login",{
+                    method:"POST",
+                    headers:{ "Content-Type":"application/json" },
+                    body:JSON.stringify({ id: u, pass: p, role })
+                });
+                let data = await res.text();
+                if(!res.ok){
+                    setMessage("error", data || "Unable to log in.");
+                    return;
+                }
+                if(data === "success"){
+                    localStorage.setItem("user", u);
+                    localStorage.setItem("role", role);
+                    setMessage("success","Login successful. Redirecting...");
+                    window.location.href = role === "hr" ? "hr.html" : "index.html";
+                    return;
+                }
+                uInput.classList.add("error");
+                pInput.classList.add("error");
+                setMessage("error", "Invalid credentials.");
+            }catch(e){
+                setMessage("error","Connection error.");
+            }finally{
+                setLoading(false);
+            }
+        }
+
+        document.getElementById("username").addEventListener("input", clearErrors);
+        document.getElementById("password").addEventListener("input", clearErrors);
+    </script>
+
+</body>
+</html>

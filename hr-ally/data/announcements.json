@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ANN-WELCOME",
+    "title": "Welcome to the HRMS platform.",
+    "body": "DataHat Technologies is using this workspace to manage people operations, payroll, documents, and employee support.",
+    "priority": "Normal",
+    "target": "All",
+    "department": "",
+    "pinned": true,
+    "archived": false,
+    "createdAt": "2026-05-30",
+    "readBy": []
+  }
+]

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HerAlly | Employee Profile</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary: #7d6df0; 
+            --secondary: #ff5e99;
+            --bg: #f8faff; 
+            --card-bg: #ffffff;
+            --text-main: #1a1a2e;
+            --text-sub: #64748b;
+            --border: #edf2f7;
+            --sidebar-w: 300px;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Large Desktop Container */
+        .profile-container {
+            width: 90%;
+            max-width: 1000px;
+            height: 650px;
+            background: var(--card-bg);
+            border-radius: 40px;
+            display: flex;
+            box-shadow: 0 40px 100px rgba(125, 109, 240, 0.08);
+            border: 1px solid var(--border);
+            overflow: hidden;
+        }
+
+        /* Sidebar Pane */
+        .profile-aside {
+            width: var(--sidebar-w);
+            background: linear-gradient(180deg, #ffffff 0%, #f9faff 100%);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .back-nav {
+            align-self: flex-start;
+            margin-bottom: 40px;
+            margin-left: 10px;
+            text-decoration: none;
+            color: var(--text-sub);
+            font-size: 14px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+        .back-nav:hover { color: var(--primary); transform: translateX(-3px); }
+
+        .image-wrapper {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .profile-pic {
+            width: 160px;
+            height: 160px;
+            border-radius: 55px;
+            object-fit: cover;
+            border: 6px solid #fff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.06);
+        }
+
+        .cam-overlay {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            background: var(--primary);
+            color: #fff;
+            width: 42px;
+            height: 42px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(125, 109, 240, 0.3);
+            transition: 0.3s;
+        }
+        .cam-overlay:hover { transform: scale(1.1); background: var(--secondary); }
+
+        .aside-info h3 { margin: 10px 0 5px; font-weight: 800; }
+        .aside-info p { color: var(--text-sub); font-size: 13px; font-weight: 500; }
+
+        /* Main Form Pane */
+        .profile-main {
+            flex-grow: 1;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-header { margin-bottom: 40px; }
+        .main-header h2 { font-size: 28px; font-weight: 800; margin: 0; letter-spacing: -1px; }
+        .main-header p { color: var(--text-sub); margin-top: 8px; font-size: 15px; }
+
+        /* Two-Column Grid */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .input-box { display: flex; flex-direction: column; gap: 8px; }
+        .input-box label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-sub); letter-spacing: 1px; padding-left: 4px; }
+        
+        input {
+            padding: 16px 20px;
+            border-radius: 18px;
+            border: 2px solid var(--border);
+            background: #fcfdfe;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+        }
+        input:focus { border-color: var(--primary); background: #fff; box-shadow: 0 0 0 5px rgba(125, 109, 240, 0.05); }
+        input:disabled { background: #f4f6f9; color: #cbd5e0; cursor: not-allowed; }
+        input.error { border-color: #ff5e99; box-shadow: 0 0 0 5px rgba(255, 94, 153, 0.08); }
+
+        .form-message {
+            display: none;
+            margin: 18px 0 0;
+            padding: 14px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .form-message.show { display: block; }
+        .form-message.error { background: #fff1f5; color: #c73b72; }
+        .form-message.success { background: #eefcf4; color: #2a8b57; }
+
+        /* Save Button */
+        .save-footer { margin-top: auto; display: flex; justify-content: flex-end; }
+        .btn-save {
+            background: var(--primary);
+            color: #fff;
+            padding: 18px 45px;
+            border-radius: 20px;
+            border: none;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            box-shadow: 0 15px 30px rgba(125, 109, 240, 0.25);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .btn-save:hover { background: #6c5ce7; transform: translateY(-3px); box-shadow: 0 20px 40px rgba(125, 109, 240, 0.35); }
+
+    </style>
+</head>
+
+<body>
+
+<div class="profile-container">
+    <aside class="profile-aside">
+        <a href="index.html" class="back-nav">
+            <i data-lucide="chevron-left"></i> Dashboard
+        </a>
+
+        <div class="image-wrapper">
+            <img id="profileImage" class="profile-pic" src="https://via.placeholder.com/160">
+            <label for="fileInput" class="cam-overlay">
+                <i data-lucide="camera" style="width: 20px;"></i>
+            </label>
+            <input type="file" id="fileInput" style="display:none" onchange="uploadImage(event)">
+        </div>
+
+        <div class="aside-info">
+            <h3 id="aside-name">Username</h3>
+            <p id="aside-email">email@herally.com</p>
+        </div>
+    </aside>
+
+    <main class="profile-main">
+        <div class="main-header">
+            <h2>Personal Profile</h2>
+            <p>Manage your account settings and personal preferences.</p>
+        </div>
+
+        <div class="form-grid">
+            <div class="input-box">
+                <label>Full Name</label>
+                <input type="text" id="name" placeholder="Name">
+            </div>
+            <div class="input-box">
+                <label>Employee ID</label>
+                <input type="text" id="empid" placeholder="ID">
+            </div>
+            <div class="input-box">
+                <label>Department</label>
+                <input type="text" id="department" placeholder="Dept">
+            </div>
+            <div class="input-box">
+                <label>Work Email</label>
+                <input type="email" id="email" placeholder="Email">
+            </div>
+            <div class="input-box">
+                <label>Mobile Number</label>
+                <input type="text" id="phone" placeholder="Phone">
+            </div>
+            <div class="input-box">
+                <label>Current Role</label>
+                <input type="text" id="role" disabled>
+            </div>
+        </div>
+
+        <div class="save-footer">
+            <button class="btn-save" onclick="saveProfile()">
+                <i data-lucide="save" style="width: 20px;"></i>
+                Update Profile
+            </button>
+        </div>
+        <div id="profileMessage" class="form-message"></div>
+    </main>
+</div>
+
+<script>
+    lucide.createIcons();
+    const currentUser = localStorage.getItem("user");
+    const currentRole = localStorage.getItem("role") || "employee";
+
+    // Data Binding
+    function loadData() {
+        const name = localStorage.getItem("name") || "";
+        const email = localStorage.getItem("email") || "";
+        
+        document.getElementById("name").value = name;
+        document.getElementById("empid").value = localStorage.getItem("empid") || "";
+        document.getElementById("department").value = localStorage.getItem("department") || "";
+        document.getElementById("email").value = email;
+        document.getElementById("phone").value = localStorage.getItem("phone") || "";
+        document.getElementById("role").value = localStorage.getItem("role") || "";
+
+        // Aside sync
+        document.getElementById("aside-name").innerText = name || "Employee";
+        document.getElementById("aside-email").innerText = email || "No Email Provided";
+
+        let savedImage = localStorage.getItem("profileImage");
+        if(savedImage) document.getElementById("profileImage").src = savedImage;
+    }
+
+    async function syncProfileFromServer() {
+        if(!currentUser || currentRole !== "employee") return;
+
+        try {
+            const res = await fetch(`/herally/profile-data?user=${encodeURIComponent(currentUser)}&role=${encodeURIComponent(currentRole)}`);
+            if(!res.ok) return;
+
+            const data = await res.json();
+            ["name", "empid", "department", "email", "phone", "profileImage"].forEach(key => {
+                localStorage.setItem(key, data[key] || "");
+            });
+            if(data.role) localStorage.setItem("role", data.role);
+            loadData();
+        } catch (error) {
+            console.log("Profile sync error", error);
+        }
+    }
+
+    function setMessage(type, text) {
+        const box = document.getElementById("profileMessage");
+        box.className = "form-message show " + type;
+        box.innerText = text;
+    }
+
+    function clearMessage() {
+        const box = document.getElementById("profileMessage");
+        box.className = "form-message";
+        box.innerText = "";
+    }
+
+    function uploadImage(event){
+        const file = event.target.files[0];
+        clearMessage();
+
+        if(!file) return;
+
+        if(file.size > 2 * 1024 * 1024){
+            event.target.value = "";
+            setMessage("error", "Profile image must be 2MB or smaller.");
+            return;
+        }
+
+        let reader = new FileReader();
+        reader.onload = async function(){
+            const imageValue = reader.result;
+            document.getElementById("profileImage").src = imageValue;
+            localStorage.setItem("profileImage", imageValue);
+
+            if(currentUser && currentRole === "employee"){
+                try {
+                    await fetch("/herally/profile", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            user: currentUser,
+                            role: currentRole,
+                            name: document.getElementById("name").value,
+                            empid: document.getElementById("empid").value,
+                            department: document.getElementById("department").value,
+                            email: document.getElementById("email").value,
+                            phone: document.getElementById("phone").value,
+                            profileImage: imageValue
+                        })
+                    });
+                } catch (error) {
+                    console.log("Profile image save error", error);
+                }
+            }
+
+            setMessage("success", "Profile image updated successfully.");
+        }
+        reader.readAsDataURL(file);
+    }
+
+    async function saveProfile(){
+        const nameVal = document.getElementById("name").value;
+        const emailVal = document.getElementById("email").value;
+        clearMessage();
+
+        document.querySelectorAll(".profile-main input").forEach(input => input.classList.remove("error"));
+
+        if(!nameVal.trim() || !emailVal.trim()){
+            if(!nameVal.trim()) document.getElementById("name").classList.add("error");
+            if(!emailVal.trim()) document.getElementById("email").classList.add("error");
+            setMessage("error", "Name and email are required.");
+            return;
+        }
+
+        localStorage.setItem("name", nameVal);
+        localStorage.setItem("empid", document.getElementById("empid").value);
+        localStorage.setItem("department", document.getElementById("department").value);
+        localStorage.setItem("email", emailVal);
+        localStorage.setItem("phone", document.getElementById("phone").value);
+
+        // Instant refresh aside
+        document.getElementById("aside-name").innerText = nameVal;
+        document.getElementById("aside-email").innerText = emailVal;
+
+        if(currentUser && currentRole === "employee"){
+            try{
+                const res = await fetch("/herally/profile", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        user: currentUser,
+                        role: currentRole,
+                        name: nameVal,
+                        empid: document.getElementById("empid").value,
+                        department: document.getElementById("department").value,
+                        email: emailVal,
+                        phone: document.getElementById("phone").value,
+                        profileImage: localStorage.getItem("profileImage") || ""
+                    })
+                });
+
+                if(!res.ok){
+                    setMessage("error", await res.text() || "Unable to save profile.");
+                    return;
+                }
+            } catch (error) {
+                setMessage("error", "Unable to save profile right now.");
+                return;
+            }
+        }
+
+        setMessage("success", "Your profile has been updated.");
+    }
+
+    document.querySelectorAll(".profile-main input").forEach(input => {
+        input.addEventListener("input", () => {
+            input.classList.remove("error");
+            clearMessage();
+        });
+    });
+
+    loadData();
+    syncProfileFromServer();
+</script>
+
+</body>
+</html>

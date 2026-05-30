@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI';
+    background:url("background.png") no-repeat center/cover;
+    height:100vh;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(255,255,255,0.6);
+    backdrop-filter:blur(12px);
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    width:350px;
+    margin:auto;
+    margin-top:40px;
+    padding:30px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.7);
+    text-align:center;
+}
+
+input,select{
+    width:90%;
+    padding:12px;
+    margin:8px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+input.error,select.error{
+    border-color:#ff4d88;
+    box-shadow:0 0 0 3px rgba(255,77,136,0.12);
+}
+
+button{
+    padding:12px 30px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(to right,#ff4d88,#ff99cc);
+    color:white;
+    cursor:pointer;
+}
+
+button:disabled{
+    opacity:0.8;
+    cursor:not-allowed;
+}
+
+.message{
+    width:90%;
+    margin:10px auto 0;
+    padding:10px 12px;
+    border-radius:10px;
+    font-size:13px;
+    text-align:left;
+    display:none;
+}
+
+.message.show{
+    display:block;
+}
+
+.message.error{
+    background:rgba(255,77,136,0.1);
+    color:#c6285b;
+}
+
+.message.success{
+    background:rgba(76,175,80,0.12);
+    color:#2e7d32;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Register</h2>
+
+<select id="role">
+<option value="employee">Employee</option>
+<option value="hr">HR</option>
+</select>
+
+<input type="text" id="name" placeholder="Full Name">
+<input type="text" id="username" placeholder="Username">
+<input type="password" id="password" placeholder="Password">
+
+<input type="text" id="empid" placeholder="Employee ID">
+
+<select id="department">
+<option value="">Select Department</option>
+<option>HR</option>
+<option>Engineering</option>
+<option>Marketing</option>
+<option>Finance</option>
+<option>Operations</option>
+<option>Design</option>
+</select>
+
+<input type="email" id="email" placeholder="Email">
+<input type="text" id="phone" placeholder="Phone Number">
+
+<input type="text" id="referral" placeholder="Referral Code">
+
+<button onclick="register()">Register</button>
+<div id="formMessage" class="message"></div>
+
+<p>Already have account? <a href="login.html">Login</a></p>
+
+</div>
+
+<script>
+
+let isSubmitting = false;
+
+function setMessage(type, text){
+    let box = document.getElementById("formMessage");
+    box.className = "message show " + type;
+    box.innerText = text;
+}
+
+function clearMessage(){
+    let box = document.getElementById("formMessage");
+    box.className = "message";
+    box.innerText = "";
+}
+
+function clearErrors(){
+    document.querySelectorAll("input, select").forEach(field => field.classList.remove("error"));
+}
+
+function setLoading(loading){
+    let button = document.querySelector("button");
+    button.disabled = loading;
+    button.innerText = loading ? "Registering..." : "Register";
+    isSubmitting = loading;
+}
+
+async function register(){
+if(isSubmitting) return;
+
+let name = document.getElementById("name").value.trim();
+let user = document.getElementById("username").value.trim();
+let pass = document.getElementById("password").value;
+let code = document.getElementById("referral").value.trim();
+let role = document.getElementById("role").value;
+
+let empid = document.getElementById("empid").value.trim();
+let department = document.getElementById("department").value.trim();
+let email = document.getElementById("email").value.trim();
+let phone = document.getElementById("phone").value.trim();
+
+clearMessage();
+clearErrors();
+
+let requiredIds = ["name","username","password","empid","department","email","phone","referral"];
+let missing = requiredIds.filter(id => !document.getElementById(id).value.trim());
+
+if(missing.length){
+    missing.forEach(id => document.getElementById(id).classList.add("error"));
+    setMessage("error","Please fill all fields.");
+    return;
+}
+
+setLoading(true);
+
+try{
+    let res = await fetch("/herally/register",{
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body:JSON.stringify({
+            id:user,
+            pass,
+            ref:code,
+            role,
+            name,
+            empid,
+            department,
+            email,
+            phone
+        })
+    });
+
+    let data = await res.text();
+
+    if(!res.ok){
+        document.getElementById("referral").classList.add("error");
+        setMessage("error", data || "Unable to register right now.");
+        return;
+    }
+
+    localStorage.setItem("user",user);
+    localStorage.setItem("role",role);
+    localStorage.setItem("name",name);
+    localStorage.setItem("empid",empid);
+    localStorage.setItem("department",department);
+    localStorage.setItem("email",email);
+    localStorage.setItem("phone",phone);
+
+    setMessage("success", data || "Registered successfully.");
+    setTimeout(() => {
+        location.href="login.html";
+    }, 700);
+}catch(error){
+    setMessage("error","Unable to register right now. Please try again.");
+}finally{
+    setLoading(false);
+}
+
+}
+
+document.querySelectorAll("input, select").forEach(field => {
+    field.addEventListener("input", () => {
+        field.classList.remove("error");
+        clearMessage();
+    });
+});
+
+</script>
+
+</body>
+</html>

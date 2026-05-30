@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>HR Ally - Login</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="login-body" data-page="login">
+  <section class="login-art" aria-label="HR Ally">
+    <span class="orb"></span>
+    <div class="login-content">
+      <div class="login-logo" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+      <h1>The HR platform built for people</h1>
+      <p>Run payroll, attendance, performance, hiring and HerAlly wellness from one precise, modern workspace.</p>
+    </div>
+    <div class="feature-pills" aria-label="Highlights">
+      <span>Payroll</span>
+      <span>Attendance</span>
+      <span>HerAlly Wellness</span>
+    </div>
+  </section>
+  <main class="login-side">
+    <section class="login-card">
+      <div class="login-card-brand">
+        <div class="login-logo" aria-hidden="true"><i data-lucide="sparkles"></i></div>
+        <h2>HR Ally</h2>
+      </div>
+      <span class="login-version">HRMS v1.0.0</span>
+      <p class="muted">Welcome back</p>
+      <p class="muted">Sign in with your workspace username or email. Access opens from your account role.</p>
+      <form>
+        <div class="role-grid" aria-label="Workspace access levels">
+          <button class="role-card active" type="button" data-role="superadmin"><span>Chief</span><b>Superadmin</b></button>
+          <button class="role-card" type="button" data-role="admin"><span>People</span><b>Admin</b></button>
+          <button class="role-card" type="button" data-role="employee"><span>Self service</span><b>Employee</b></button>
+        </div>
+        <div class="grid">
+          <div class="field"><input id="username" name="username" placeholder=" " autocomplete="username" required><label>Username</label><small class="error-msg"></small></div>
+          <div class="field"><input name="password" type="password" placeholder=" " autocomplete="current-password" required><label>Password</label><small class="error-msg"></small></div>
+          <label class="muted" style="display:flex;align-items:center;gap:10px"><input class="checkbox" type="checkbox" name="remember" checked> Remember this workspace</label>
+          <button class="btn" type="submit">Continue <i data-lucide="arrow-right"></i></button>
+          <a class="tiny" href="forgot-password.html">Forgot password?</a>
+        </div>
+      </form>
+      <details class="demo-accordion">
+        <summary>Create first admin</summary>
+        <form id="bootstrap-form" class="grid">
+          <div class="field"><input name="name" placeholder=" " required><label>Full name</label><small class="error-msg"></small></div>
+          <div class="field"><input name="username" placeholder=" " autocomplete="username" required><label>Username</label><small class="error-msg"></small></div>
+          <div class="field"><input name="email" type="email" placeholder=" " required><label>Email</label><small class="error-msg"></small></div>
+          <div class="field"><input name="password" type="password" placeholder=" " autocomplete="new-password" required><label>Password</label><small class="error-msg"></small></div>
+          <button class="btn secondary" type="submit">Create Workspace Admin</button>
+        </form>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
