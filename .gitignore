@@ -1,9 +1,5 @@
 .env
 users.json
-*.db
-*.db-wal
-*.db-shm
-*.db-journal*
 *.backup
 node_modules/
 logs/
